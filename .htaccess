@@ -1,0 +1,46 @@
+Options -Indexes
+ServerSignature Off
+
+# ── Security Headers ───────────────────────────────────────────────────────────
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set X-XSS-Protection "1; mode=block"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# ── Rewrite Engine ─────────────────────────────────────────────────────────────
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Route /api/v1/* to api/index.php
+  RewriteRule ^api/v1/(.*)$ api/index.php?route=v1/$1 [QSA,L]
+
+  # Fallback: serve existing files and directories as-is
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+</IfModule>
+
+# ── PHP Settings ───────────────────────────────────────────────────────────────
+<IfModule mod_php.c>
+  php_value upload_max_filesize 52M
+  php_value post_max_size       54M
+  php_value max_execution_time  120
+  php_value memory_limit        256M
+</IfModule>
+
+# ── Protect sensitive files ────────────────────────────────────────────────────
+<FilesMatch "(\.env|\.git|composer\.(json|lock)|package\.json)$">
+  Require all denied
+</FilesMatch>
+
+# ── Cache static assets ────────────────────────────────────────────────────────
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css             "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType image/png            "access plus 6 months"
+  ExpiresByType image/jpeg           "access plus 6 months"
+  ExpiresByType image/svg+xml        "access plus 1 month"
+</IfModule>

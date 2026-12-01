@@ -1,0 +1,23 @@
+Options -Indexes
+Options -ExecCGI
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /api/
+
+    # Route everything to index.php preserving query string
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ index.php?route=$1 [QSA,L]
+</IfModule>
+
+# Block direct access to config files
+<FilesMatch "\.(php)$">
+    <RequireAll>
+        Require all granted
+    </RequireAll>
+</FilesMatch>
+
+<FilesMatch "^(config\.php|db\.php)$">
+    Require all denied
+</FilesMatch>

@@ -1,0 +1,15 @@
+# Uploaded files (data aktual, bukan kode)
+uploads/datasets/*
+!uploads/datasets/.htaccess
+
+# Admin uploads
+admin/uploads/*
+!admin/uploads/.gitkeep
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor directories
+.vscode/
+.idea/

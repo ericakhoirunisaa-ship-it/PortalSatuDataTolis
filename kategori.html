@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kategori Data — Satu Data Toli-Toli</title>
+  <meta name="description" content="Jelajahi data berdasarkan 15 kategori tematik yang tersedia di portal Satu Data Toli-Toli." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+
+  <style>
+    /* Mini chart for category distribution */
+    .cat-chart-wrap {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,.08);
+      border: 1px solid #E2E8F0;
+      margin-bottom: 2rem;
+    }
+    .cat-dist-bar {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin-bottom: .6rem;
+      font-size: .82rem;
+    }
+    .cat-dist-bar .cat-label { width: 160px; flex-shrink: 0; color: #4A5568; font-weight: 500; }
+    .cat-dist-bar .bar-track { flex: 1; background: #F4F6FA; border-radius: 4px; height: 10px; overflow: hidden; }
+    .cat-dist-bar .bar-fill  { height: 100%; border-radius: 4px; transition: width .6s ease; }
+    .cat-dist-bar .cat-num  { width: 30px; text-align: right; color: #718096; flex-shrink: 0; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-custom">
+  <div class="container">
+    <a class="navbar-brand navbar-brand-wrap" href="index.html">
+      <div class="navbar-logo-icon"><i class="fas fa-database"></i></div>
+      <div class="navbar-brand-text">
+        <div class="brand-name">SATU DATA TOLI-TOLI</div>
+        <div class="brand-tagline">Portal Data Terbuka Kab. Toli-Toli</div>
+      </div>
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarMain">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i>Beranda</a></li>
+        <li class="nav-item"><a class="nav-link" href="dataset.html"><i class="fas fa-database me-1"></i>Dataset</a></li>
+        <li class="nav-item"><a class="nav-link" href="organisasi.html"><i class="fas fa-building me-1"></i>Organisasi</a></li>
+        <li class="nav-item"><a class="nav-link active" href="kategori.html"><i class="fas fa-th-large me-1"></i>Kategori</a></li>
+        <li class="nav-item"><a class="nav-link" href="tentang.html"><i class="fas fa-info-circle me-1"></i>Tentang</a></li>
+      </ul>
+      <a href="/admin/login.php" class="nav-link btn-portal-login ms-lg-3"><i class="fas fa-sign-in-alt me-1"></i>Masuk</a>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<section class="page-header">
+  <div class="container position-relative" style="z-index:1;">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html"><i class="fas fa-home me-1"></i>Beranda</a></li>
+        <li class="breadcrumb-item active">Kategori</li>
+      </ol>
+    </nav>
+    <h1><i class="fas fa-th-large me-2"></i>Kategori Data</h1>
+    <p style="color:rgba(255,255,255,.8);font-size:.95rem;margin:0;">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p>
+  </div>
+</section>
+
+<!-- MAIN -->
+<div class="container py-4">
+
+  <!-- Distribution chart -->
+  <div class="cat-chart-wrap">
+    <h5 style="font-weight:700;font-size:1rem;margin-bottom:1.2rem;color:#1A1A2E;">
+      <i class="fas fa-chart-bar me-2 text-primary"></i>Distribusi Dataset per Kategori
+    </h5>
+    <div id="cat-dist-chart">
+      <!-- Rendered by inline script -->
+    </div>
+  </div>
+
+  <!-- Category cards grid -->
+  <h2 class="section-title mb-4">Semua Kategori</h2>
+  <div class="row" id="kategori-grid">
+    <!-- Rendered by main.js -->
+    <div class="col-12 text-center py-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Memuat...</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="footer-logo-area">
+          <div class="footer-logo-wrap">
+            <div class="footer-logo-icon"><i class="fas fa-database"></i></div>
+            <div>
+              <div class="footer-brand-name">SATU DATA TOLI-TOLI</div>
+              <div class="footer-brand-tagline">Portal Data Terbuka Kabupaten Toli-Toli</div>
+            </div>
+          </div>
+        </div>
+        <p class="footer-desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      </div>
+      <div class="col-6 col-md-2">
+        <h6 class="footer-title">Navigasi</h6>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="fas fa-chevron-right"></i> Beranda</a></li>
+          <li><a href="dataset.html"><i class="fas fa-chevron-right"></i> Dataset</a></li>
+          <li><a href="organisasi.html"><i class="fas fa-chevron-right"></i> Organisasi</a></li>
+          <li><a href="kategori.html"><i class="fas fa-chevron-right"></i> Kategori</a></li>
+          <li><a href="tentang.html"><i class="fas fa-chevron-right"></i> Tentang</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-2">
+        <h6 class="footer-title">Layanan</h6>
+        <ul class="footer-links">
+          <li><a href="#"><i class="fas fa-chevron-right"></i> API Data</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Visualisasi</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Panduan</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Kebijakan Data</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h6 class="footer-title">Kontak</h6>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="footer-contact-text">Jl. Lembah Hijau No. 1, Toli-Toli, Sulawesi Tengah 94516</div>
+        </div>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fas fa-envelope"></i></div>
+          <div class="footer-contact-text">data@tolitolicab.go.id</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2024 Satu Data Toli-Toli — Pemerintah Kabupaten Toli-Toli.</div>
+      <div class="footer-bottom-links">
+        <a href="#">Kebijakan Privasi</a>
+        <a href="#">Syarat Penggunaan</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button id="back-to-top" aria-label="Kembali ke atas"><i class="fas fa-chevron-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+
+<script>
+// Render distribution bars
+(function() {
+  if (typeof categories === 'undefined') return;
+  const container = document.getElementById('cat-dist-chart');
+  if (!container) return;
+  const max = Math.max(...categories.map(c => c.datasetCount));
+  container.innerHTML = categories
+    .sort((a, b) => b.datasetCount - a.datasetCount)
+    .map(cat => `
+      <div class="cat-dist-bar">
+        <span class="cat-label">${cat.name}</span>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:${Math.round(cat.datasetCount/max*100)}%;background:${cat.color};"></div>
+        </div>
+        <span class="cat-num">${cat.datasetCount}</span>
+      </div>`).join('');
+})();
+</script>
+</body>
+</html>

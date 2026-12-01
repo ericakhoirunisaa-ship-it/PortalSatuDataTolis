@@ -1,0 +1,11 @@
+# Allow direct downloads of data files but block PHP execution
+Options -Indexes -ExecCGI
+
+<FilesMatch "\.php[s345]?$">
+  Require all denied
+</FilesMatch>
+
+# Allow CSV, XLS, XLSX, PDF, JSON, ODS for download
+<FilesMatch "\.(csv|xls|xlsx|pdf|json|ods|CSV|XLS|XLSX|PDF|JSON|ODS)$">
+  Header set Content-Disposition "attachment"
+</FilesMatch>

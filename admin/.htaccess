@@ -1,0 +1,14 @@
+Options -Indexes
+Options -ExecCGI
+
+# Admin access is controlled by PHP session auth (auth_check.php).
+# This .htaccess provides additional hardening.
+
+# Block access to includes/ from browser
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^includes/ - [F,L]
+</IfModule>
+
+# No directory listing
+Options -Indexes

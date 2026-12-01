@@ -1,0 +1,180 @@
+/* ============================================================
+   responsive.css — Mobile-first responsive styles
+   Satu Data Toli-Toli Portal
+   ============================================================ */
+
+/* ---- Extra Small: < 576px ---- */
+@media (max-width: 575.98px) {
+
+  /* Navbar */
+  .navbar-custom { padding: .6rem 0; }
+  .navbar-brand-text .brand-name { font-size: .88rem; }
+  .navbar-brand-text .brand-tagline { display: none; }
+  .navbar-logo-icon { width: 36px; height: 36px; font-size: 1.1rem; }
+
+  /* Hamburger overlay menu */
+  .navbar-collapse {
+    background: var(--white);
+    border-radius: 0 0 12px 12px;
+    padding: .75rem 1rem;
+    box-shadow: 0 8px 20px rgba(0,0,0,.12);
+  }
+  .navbar-nav .nav-link {
+    padding: .55rem .75rem !important;
+    border-radius: 8px;
+  }
+  .btn-portal-login { width: 100%; text-align: center; margin-top: .5rem; }
+
+  /* Hero */
+  .hero-section { padding: 3rem 0 3.5rem; }
+  .hero-title { font-size: 1.7rem; }
+  .hero-subtitle { font-size: .9rem; }
+  .hero-search-box { flex-direction: column; }
+  .hero-search-btn { width: 100%; text-align: center; }
+  .hero-graphic { display: none; }
+
+  /* Stats */
+  .stats-section { padding: 2rem 0; }
+  .stat-card { margin-bottom: 1rem; }
+  .stat-number { font-size: 1.9rem; }
+
+  /* Category cards */
+  .category-card { padding: 1.2rem .8rem; }
+  .category-icon-wrap { width: 52px; height: 52px; font-size: 1.3rem; }
+  .category-card .cat-name { font-size: .82rem; }
+
+  /* Dataset cards */
+  .datasets-section { padding: 2.5rem 0; }
+  .section-header { flex-direction: column; align-items: flex-start; }
+
+  /* Dataset listing page */
+  .filter-sidebar { position: static; margin-bottom: 1.2rem; }
+  .results-bar { flex-direction: column; align-items: flex-start; }
+
+  /* Dataset detail */
+  .meta-label { width: 120px; font-size: .8rem; }
+  .meta-value  { font-size: .82rem; }
+  .meta-row { flex-direction: column; gap: .2rem; }
+  .meta-label { width: auto; color: var(--text-light); font-size: .78rem; }
+  .download-btn { width: 100%; justify-content: center; margin-bottom: .5rem; }
+
+  /* Footer */
+  .footer { padding-top: 2.5rem; }
+  .footer-desc { max-width: 100%; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .footer-bottom-links { justify-content: center; }
+
+  /* Section titles */
+  .section-title { font-size: 1.4rem; }
+  .page-header h1 { font-size: 1.5rem; }
+  .page-header { padding: 2rem 0 1.8rem; }
+
+  /* Org cards */
+  .org-icon-wrap { width: 50px; height: 50px; font-size: 1.2rem; }
+  .org-name { font-size: .82rem; }
+
+  /* Kategori cards */
+  .kategori-icon-wrap { width: 64px; height: 64px; font-size: 1.6rem; }
+  .kategori-card .kat-name { font-size: .88rem; }
+
+  /* About */
+  .info-box { padding: 1.2rem; }
+  .contact-box { padding: 1.2rem; }
+
+  /* Back to top */
+  #back-to-top { bottom: 1rem; right: 1rem; width: 40px; height: 40px; font-size: 1rem; }
+}
+
+/* ---- Small: 576px – 767.98px ---- */
+@media (min-width: 576px) and (max-width: 767.98px) {
+
+  .hero-section { padding: 3.5rem 0 4rem; }
+  .hero-title { font-size: 2rem; }
+  .hero-graphic { display: none; }
+
+  .filter-sidebar { position: static; margin-bottom: 1.2rem; }
+
+  .footer-brand-tagline { display: none; }
+}
+
+/* ---- Medium: 768px – 991.98px ---- */
+@media (min-width: 768px) and (max-width: 991.98px) {
+
+  .hero-title { font-size: 2.2rem; }
+  .hero-graphic { display: none; }
+
+  .stat-number { font-size: 2rem; }
+  .stat-card { padding: 1.4rem .8rem; }
+
+  .category-card { padding: 1.4rem .9rem; }
+
+  .filter-sidebar { position: static; margin-bottom: 1.2rem; }
+
+  .section-title { font-size: 1.55rem; }
+}
+
+/* ---- Large: 992px – 1199.98px ---- */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+
+  .hero-title { font-size: 2.3rem; }
+
+  .stat-number { font-size: 2.2rem; }
+}
+
+/* ---- Extra Large: ≥ 1200px ---- */
+@media (min-width: 1200px) {
+  .hero-title { font-size: 2.75rem; }
+  .hero-graphic { display: flex; }
+}
+
+/* ---- Touch & mobile nav behavior ---- */
+@media (max-width: 991.98px) {
+
+  /* Smooth collapse */
+  .navbar-collapse.collapsing { transition: height .2s ease; }
+
+  /* Mobile menu spacing */
+  .navbar-nav { padding: .5rem 0; }
+  .navbar-nav .nav-link { padding: .55rem .75rem !important; }
+
+  /* Dataset detail: sidebar below content */
+  .detail-sidebar-col { order: 2; }
+  .detail-main-col   { order: 1; }
+
+  /* Org search */
+  .org-search-wrap { margin-bottom: 1.2rem; }
+}
+
+/* ---- Print ---- */
+@media print {
+  .navbar-custom,
+  .hero-section,
+  .footer,
+  #back-to-top,
+  .filter-sidebar { display: none !important; }
+
+  .page-header { background: var(--primary) !important; color: #fff !important; }
+  .dataset-card, .info-box { box-shadow: none !important; border: 1px solid #ccc !important; }
+  a[href]::after { content: " (" attr(href) ")"; font-size: .75em; }
+}
+
+/* ---- High contrast accessibility ---- */
+@media (prefers-contrast: high) {
+  :root {
+    --border: #767676;
+    --text-light: #595959;
+  }
+  .dataset-card, .org-card, .category-card {
+    border: 2px solid var(--border) !important;
+  }
+}
+
+/* ---- Reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  .stat-number { transition: none; }
+}
