@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Publikasi — Satu Data Toli-Toli</title>
+  <meta name="description" content="Publikasi resmi Pemerintah Kabupaten Toli-Toli yang dapat diunduh secara bebas." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-custom">
+  <div class="container">
+    <a class="navbar-brand navbar-brand-wrap" href="index.html">
+      <div class="navbar-logo-icon"><i class="fas fa-database"></i></div>
+      <div class="navbar-brand-text">
+        <div class="brand-name">SATU DATA TOLI-TOLI</div>
+        <div class="brand-tagline">Portal Data Terbuka Kab. Toli-Toli</div>
+      </div>
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarMain">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i>Beranda</a></li>
+        <li class="nav-item"><a class="nav-link" href="dataset.html"><i class="fas fa-database me-1"></i>Dataset</a></li>
+        <li class="nav-item"><a class="nav-link" href="organisasi.html"><i class="fas fa-building me-1"></i>Organisasi</a></li>
+        <li class="nav-item"><a class="nav-link" href="kategori.html"><i class="fas fa-th-large me-1"></i>Kategori</a></li>
+        <li class="nav-item"><a class="nav-link active" href="publikasi.html"><i class="fas fa-file-alt me-1"></i>Publikasi</a></li>
+        <li class="nav-item"><a class="nav-link" href="tentang.html"><i class="fas fa-info-circle me-1"></i>Tentang</a></li>
+      </ul>
+      <a href="/admin/login.php" class="nav-link btn-portal-login ms-lg-3"><i class="fas fa-sign-in-alt me-1"></i>Masuk</a>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<section class="page-header">
+  <div class="container position-relative" style="z-index:1;">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html"><i class="fas fa-home me-1"></i>Beranda</a></li>
+        <li class="breadcrumb-item active">Publikasi</li>
+      </ol>
+    </nav>
+    <h1><i class="fas fa-file-alt me-2"></i>Publikasi</h1>
+    <p style="color:rgba(255,255,255,.8);font-size:.95rem;margin:0;">Dokumen dan publikasi resmi Pemerintah Kabupaten Toli-Toli yang dapat diunduh secara bebas.</p>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<div class="container py-4">
+
+  <!-- Search -->
+  <div class="search-bar-wrap">
+    <div class="search-input-group">
+      <input type="text" id="search-pub-input" placeholder="Cari publikasi..." />
+      <button type="button" id="search-pub-btn"><i class="fas fa-search me-1"></i> Cari</button>
+    </div>
+  </div>
+
+  <div class="row">
+
+    <!-- SIDEBAR -->
+    <div class="col-lg-3 mb-4">
+      <div class="filter-sidebar">
+        <div class="filter-sidebar-title">
+          <i class="fas fa-filter text-primary"></i> Filter
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-group-label">Jenis Publikasi</div>
+          <label class="filter-check-item"><input type="checkbox" class="filter-jenis" value="Laporan" /> Laporan <span class="filter-count-badge">3</span></label>
+          <label class="filter-check-item"><input type="checkbox" class="filter-jenis" value="Statistik" /> Statistik <span class="filter-count-badge">2</span></label>
+          <label class="filter-check-item"><input type="checkbox" class="filter-jenis" value="Perencanaan" /> Perencanaan <span class="filter-count-badge">3</span></label>
+          <label class="filter-check-item"><input type="checkbox" class="filter-jenis" value="Regulasi" /> Regulasi <span class="filter-count-badge">1</span></label>
+          <label class="filter-check-item"><input type="checkbox" class="filter-jenis" value="Profil" /> Profil <span class="filter-count-badge">1</span></label>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-group-label">Tahun</div>
+          <select id="filter-tahun-pub" class="filter-select">
+            <option value="">Semua Tahun</option>
+            <option value="2026">2026</option>
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+            <option value="2023">2023</option>
+          </select>
+        </div>
+
+        <button id="filter-reset-pub" class="filter-reset-btn">
+          <i class="fas fa-undo me-1"></i> Reset Filter
+        </button>
+      </div>
+    </div>
+
+    <!-- LISTING -->
+    <div class="col-lg-9">
+      <div class="results-bar">
+        <div id="pub-results-count" class="results-count">Memuat publikasi...</div>
+        <select id="pub-sort" class="sort-select">
+          <option value="newest">Terbaru</option>
+          <option value="oldest">Terlama</option>
+          <option value="downloads">Terbanyak Diunduh</option>
+          <option value="az">A — Z</option>
+        </select>
+      </div>
+      <div id="pub-listing"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="footer-logo-area">
+          <div class="footer-logo-wrap">
+            <div class="footer-logo-icon"><i class="fas fa-database"></i></div>
+            <div>
+              <div class="footer-brand-name">SATU DATA TOLI-TOLI</div>
+              <div class="footer-brand-tagline">Portal Data Terbuka Kabupaten Toli-Toli</div>
+            </div>
+          </div>
+        </div>
+        <p class="footer-desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      </div>
+      <div class="col-6 col-md-2">
+        <h6 class="footer-title">Navigasi</h6>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="fas fa-chevron-right"></i> Beranda</a></li>
+          <li><a href="dataset.html"><i class="fas fa-chevron-right"></i> Dataset</a></li>
+          <li><a href="organisasi.html"><i class="fas fa-chevron-right"></i> Organisasi</a></li>
+          <li><a href="kategori.html"><i class="fas fa-chevron-right"></i> Kategori</a></li>
+          <li><a href="publikasi.html"><i class="fas fa-chevron-right"></i> Publikasi</a></li>
+          <li><a href="tentang.html"><i class="fas fa-chevron-right"></i> Tentang</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-2">
+        <h6 class="footer-title">Layanan</h6>
+        <ul class="footer-links">
+          <li><a href="#"><i class="fas fa-chevron-right"></i> API Data</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Visualisasi</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Panduan</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> Kebijakan Data</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h6 class="footer-title">Kontak</h6>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="footer-contact-text">Jl. Magamu No. 111 Tuweley Baolan Toli-Toli</div>
+        </div>
+        <div class="footer-contact-item">
+          <div class="footer-contact-icon"><i class="fas fa-envelope"></i></div>
+          <div class="footer-contact-text">data@tolitolicab.go.id</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Satu Data Toli-Toli — Pemerintah Kabupaten Toli-Toli.</div>
+      <div class="footer-bottom-links">
+        <a href="#">Kebijakan Privasi</a>
+        <a href="#">Syarat Penggunaan</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button id="back-to-top" aria-label="Kembali ke atas"><i class="fas fa-chevron-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/data.js"></script>
+<script>
+  const categoryColors = {
+    'Laporan':    '#1565C0',
+    'Statistik':  '#2E7D32',
+    'Perencanaan':'#6A1B9A',
+    'Regulasi':   '#E65100',
+    'Profil':     '#00695C'
+  };
+
+  function renderPublications(list) {
+    const el = document.getElementById('pub-listing');
+    const countEl = document.getElementById('pub-results-count');
+    countEl.textContent = list.length + ' publikasi ditemukan';
+    if (!list.length) {
+      el.innerHTML = '<div class="text-center py-5"><i class="fas fa-search fa-2x text-muted mb-3 d-block"></i><p class="text-muted">Tidak ada publikasi yang sesuai.</p></div>';
+      return;
+    }
+    el.innerHTML = list.map(pub => {
+      const color = categoryColors[pub.category] || '#1565C0';
+      return `
+        <div class="card border-0 shadow-sm mb-3" style="border-radius:12px;overflow:hidden;">
+          <div class="card-body d-flex gap-3 align-items-start p-3">
+            <div style="width:52px;height:52px;background:#DC3545;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <i class="fas fa-file-pdf" style="color:#fff;font-size:1.3rem;"></i>
+            </div>
+            <div class="flex-grow-1" style="min-width:0;">
+              <div class="fw-semibold mb-1" style="font-size:.93rem;line-height:1.4;">${pub.title}</div>
+              <div class="d-flex flex-wrap gap-2 align-items-center mb-1" style="font-size:.8rem;color:#666;">
+                <span><i class="fas fa-building me-1"></i>${pub.organization}</span>
+                <span><i class="fas fa-calendar-alt me-1"></i>${pub.year}</span>
+                <span class="badge rounded-pill" style="background:${color}20;color:${color};font-size:.72rem;font-weight:600;">${pub.category}</span>
+              </div>
+              <div style="font-size:.78rem;color:#999;">
+                <i class="fas fa-file me-1"></i>${pub.type} &middot; ${pub.fileSize}
+                <span class="ms-2"><i class="fas fa-download me-1"></i>${pub.downloads.toLocaleString('id-ID')}x diunduh</span>
+              </div>
+            </div>
+            <div class="flex-shrink-0">
+              <a href="${pub.fileUrl}" class="btn btn-primary btn-sm rounded-pill px-3">
+                <i class="fas fa-download me-1"></i>Unduh
+              </a>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  function getFiltered() {
+    const q = document.getElementById('search-pub-input').value.toLowerCase();
+    const tahun = document.getElementById('filter-tahun-pub').value;
+    const jenis = [...document.querySelectorAll('.filter-jenis:checked')].map(c => c.value);
+    const sort = document.getElementById('pub-sort').value;
+
+    let list = publications.filter(p => {
+      if (q && !p.title.toLowerCase().includes(q) && !p.organization.toLowerCase().includes(q)) return false;
+      if (tahun && p.year !== parseInt(tahun)) return false;
+      if (jenis.length && !jenis.includes(p.category)) return false;
+      return true;
+    });
+
+    if (sort === 'newest')    list.sort((a, b) => b.date.localeCompare(a.date));
+    else if (sort === 'oldest')    list.sort((a, b) => a.date.localeCompare(b.date));
+    else if (sort === 'downloads') list.sort((a, b) => b.downloads - a.downloads);
+    else if (sort === 'az')        list.sort((a, b) => a.title.localeCompare(b.title, 'id'));
+
+    return list;
+  }
+
+  function update() { renderPublications(getFiltered()); }
+
+  document.getElementById('search-pub-btn').addEventListener('click', update);
+  document.getElementById('search-pub-input').addEventListener('keyup', e => { if (e.key === 'Enter') update(); });
+  document.getElementById('filter-tahun-pub').addEventListener('change', update);
+  document.getElementById('pub-sort').addEventListener('change', update);
+  document.querySelectorAll('.filter-jenis').forEach(el => el.addEventListener('change', update));
+  document.getElementById('filter-reset-pub').addEventListener('click', () => {
+    document.getElementById('search-pub-input').value = '';
+    document.getElementById('filter-tahun-pub').value = '';
+    document.getElementById('pub-sort').value = 'newest';
+    document.querySelectorAll('.filter-jenis').forEach(el => el.checked = false);
+    update();
+  });
+
+  update();
+</script>
+</body>
+</html>

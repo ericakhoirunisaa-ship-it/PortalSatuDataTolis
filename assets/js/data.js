@@ -446,6 +446,149 @@ const newsItems = [
   }
 ];
 
+const publications = [
+  {
+    id: 1,
+    title: "Laporan Keterangan Pertanggungjawaban (LKPJ) Bupati Toli-Toli 2026",
+    organization: "Sekretariat Daerah (Setda)",
+    orgSlug: "setda",
+    category: "Laporan",
+    type: "PDF",
+    fileSize: "4.2 MB",
+    date: "2026-03-15",
+    year: 2026,
+    downloads: 312,
+    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    fileUrl: "#"
+  },
+  {
+    id: 2,
+    title: "Kabupaten Toli-Toli Dalam Angka 2026",
+    organization: "BPS Kabupaten Toli-Toli",
+    orgSlug: "bps",
+    category: "Statistik",
+    type: "PDF",
+    fileSize: "15.2 MB",
+    date: "2026-03-01",
+    year: 2026,
+    downloads: 1203,
+    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    fileUrl: "#"
+  },
+  {
+    id: 3,
+    title: "RPJMD Kabupaten Toli-Toli 2021–2026",
+    organization: "Bappeda Kabupaten Toli-Toli",
+    orgSlug: "bappeda",
+    category: "Perencanaan",
+    type: "PDF",
+    fileSize: "12.3 MB",
+    date: "2026-01-10",
+    year: 2026,
+    downloads: 876,
+    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    fileUrl: "#"
+  },
+  {
+    id: 4,
+    title: "Profil Daerah Kabupaten Toli-Toli 2026",
+    organization: "BPS Kabupaten Toli-Toli",
+    orgSlug: "bps",
+    category: "Profil",
+    type: "PDF",
+    fileSize: "8.5 MB",
+    date: "2026-02-20",
+    year: 2026,
+    downloads: 541,
+    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    fileUrl: "#"
+  },
+  {
+    id: 5,
+    title: "Statistik Daerah Kabupaten Toli-Toli 2026",
+    organization: "BPS Kabupaten Toli-Toli",
+    orgSlug: "bps",
+    category: "Statistik",
+    type: "PDF",
+    fileSize: "3.7 MB",
+    date: "2026-02-28",
+    year: 2026,
+    downloads: 489,
+    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    fileUrl: "#"
+  },
+  {
+    id: 6,
+    title: "Laporan Kinerja Instansi Pemerintah (LKIP) Kabupaten Toli-Toli 2026",
+    organization: "Sekretariat Daerah (Setda)",
+    orgSlug: "setda",
+    category: "Laporan",
+    type: "PDF",
+    fileSize: "5.4 MB",
+    date: "2026-03-10",
+    year: 2026,
+    downloads: 267,
+    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    fileUrl: "#"
+  },
+  {
+    id: 7,
+    title: "RKPD Kabupaten Toli-Toli 2026",
+    organization: "Bappeda Kabupaten Toli-Toli",
+    orgSlug: "bappeda",
+    category: "Perencanaan",
+    type: "PDF",
+    fileSize: "6.8 MB",
+    date: "2026-01-20",
+    year: 2026,
+    downloads: 634,
+    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    fileUrl: "#"
+  },
+  {
+    id: 8,
+    title: "Peraturan Daerah APBD Kabupaten Toli-Toli Tahun Anggaran 2026",
+    organization: "Sekretariat Daerah (Setda)",
+    orgSlug: "setda",
+    category: "Regulasi",
+    type: "PDF",
+    fileSize: "2.1 MB",
+    date: "2026-01-05",
+    year: 2026,
+    downloads: 198,
+    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    fileUrl: "#"
+  },
+  {
+    id: 9,
+    title: "Laporan Keuangan Daerah Kabupaten Toli-Toli 2026",
+    organization: "BPKAD Kabupaten Toli-Toli",
+    orgSlug: "bpkad",
+    category: "Laporan",
+    type: "PDF",
+    fileSize: "7.6 MB",
+    date: "2026-03-20",
+    year: 2026,
+    downloads: 445,
+    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    fileUrl: "#"
+  },
+  {
+    id: 10,
+    title: "Renstra Dinas Kesehatan Kabupaten Toli-Toli 2021–2026",
+    organization: "Dinas Kesehatan",
+    orgSlug: "dinkes",
+    category: "Perencanaan",
+    type: "PDF",
+    fileSize: "3.2 MB",
+    date: "2026-02-10",
+    year: 2026,
+    downloads: 321,
+    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    fileUrl: "#"
+  }
+];
+
 // Preview data for dataset-detail.html
 const datasetPreview = {
   1: {
