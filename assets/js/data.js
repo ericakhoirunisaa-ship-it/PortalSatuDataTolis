@@ -427,21 +427,21 @@ const newsItems = [
     id: 1,
     title: "Pemkab Toli-Toli Luncurkan Portal Satu Data untuk Tingkatkan Transparansi",
     date: "2026-03-18",
-    summary: "Pemerintah Kabupaten Toli-Toli resmi meluncurkan Portal Satu Data Toli-Toli sebagai wujud komitmen keterbukaan data publik berdasarkan Perpres No. 39 Tahun 2019.",
+    summary: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     category: "Pengumuman"
   },
   {
     id: 2,
     title: "BPS Rilis Data Kependudukan 2026, Tersedia di Portal Satu Data",
     date: "2026-03-15",
-    summary: "BPS Kabupaten Toli-Toli telah mengunggah data kependudukan terbaru tahun 2026 yang kini dapat diakses dan diunduh oleh publik melalui Portal Satu Data Toli-Toli.",
+    summary: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     category: "Data Baru"
   },
   {
     id: 3,
     title: "Workshop Pengelolaan Data Terbuka untuk OPD se-Kabupaten Toli-Toli",
     date: "2026-03-10",
-    summary: "Dinas Kominfo Kabupaten Toli-Toli menyelenggarakan workshop peningkatan kapasitas pengelolaan data terbuka bagi operator OPD di lingkungan Pemerintah Kabupaten Toli-Toli.",
+    summary: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     category: "Kegiatan"
   }
 ];
